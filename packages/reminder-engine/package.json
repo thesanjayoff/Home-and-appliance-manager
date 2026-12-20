@@ -1,0 +1,12 @@
+{
+  "name": "@veedu/reminder-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reusable zero-dependency reminder engine with date/usage triggers, quiet hours, escalation, digests, and RFC 5545 iCalendar feeds.",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT"
+}

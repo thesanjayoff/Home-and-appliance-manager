@@ -1,0 +1,12 @@
+{
+  "name": "@veedu/tariff-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reusable slab-based electricity tariff estimator for Indian households (built-in Tamil Nadu LT-IA / LT-V plus custom flat rate).",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT"
+}

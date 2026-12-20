@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+tsconfig.tsbuildinfo
+
+# Never commit local editor or AI assistant directories/files
+.claude/
+.gemini/
+.agents/
+.codex/
+.cursor/
+.windsurf/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
