@@ -382,7 +382,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
               </button>
             </div>
             {ocrDraft.isLowContrast && (
-              <div className="disclaimer-note" style={{ borderLeftColor: 'var(--warn)' }}>
+              <div className="disclaimer-note" style={{ borderColor: 'color-mix(in srgb, var(--warn) 38%, var(--border))', background: 'var(--warn-soft)' }}>
                 {t('items.fadingReceipt')}
               </div>
             )}
