@@ -177,6 +177,17 @@ export async function restoreFullBundle(bundle: VeeduExportBundle, mode: 'replac
   if (bundle?.format !== 'veedu-backup') {
     throw new Error(`Invalid ${APP_CONFIG.name} backup bundle.`);
   }
+  const encryptedItems = bundle.items?.length
+    ? await Promise.all(
+        bundle.items.map(async (it) => ({
+          ...it,
+          serialNumber: await encryptText(it.serialNumber),
+          gstNumber: it.gstNumber ? await encryptText(it.gstNumber) : undefined,
+          notes: it.notes ? await encryptText(it.notes) : undefined,
+        })),
+      )
+    : [];
+
   await db.transaction('rw', db.tables, async () => {
     if (mode === 'replace') {
       await Promise.all([
@@ -199,17 +210,7 @@ export async function restoreFullBundle(bundle: VeeduExportBundle, mode: 'replac
       ]);
     }
     if (bundle.locations?.length) await db.locations.bulkPut(bundle.locations);
-    if (bundle.items?.length) {
-      const encryptedItems = await Promise.all(
-        bundle.items.map(async (it) => ({
-          ...it,
-          serialNumber: await encryptText(it.serialNumber),
-          gstNumber: it.gstNumber ? await encryptText(it.gstNumber) : undefined,
-          notes: it.notes ? await encryptText(it.notes) : undefined,
-        })),
-      );
-      await db.items.bulkPut(encryptedItems);
-    }
+    if (encryptedItems.length) await db.items.bulkPut(encryptedItems);
     if (bundle.documents?.length) await db.documents.bulkPut(bundle.documents as DocumentAttachment[]);
     if (bundle.warranties?.length) await db.warranties.bulkPut(bundle.warranties);
     if (bundle.amcs?.length) await db.amcs.bulkPut(bundle.amcs);
