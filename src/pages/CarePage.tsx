@@ -98,8 +98,9 @@ export const CarePage: React.FC<CarePageProps> = ({
       completedDate: today,
       completedUsage: r.currentUsage,
     });
+    const { kind: _k, ...safePatch } = patch;
     await db.reminders.update(r.id, {
-      ...patch,
+      ...safePatch,
       completionHistory: [...r.completionHistory, { date: today, usage: r.currentUsage }],
       updatedAt: new Date().toISOString(),
     });
@@ -112,14 +113,16 @@ export const CarePage: React.FC<CarePageProps> = ({
       setNotifMsg('Snooze limit reached for this important reminder.');
       return;
     }
-    await db.reminders.update(r.id, patch);
+    const { kind: _k, ...safePatch } = patch;
+    await db.reminders.update(r.id, safePatch);
   };
 
   const handleSkip = async (r: AppReminderRecord) => {
     const reason = skipNoteById[r.id]?.trim() || 'Skipped by user';
     const patch = skipReminder(toEngineReminder(r), reason, today);
+    const { kind: _k, ...safePatch } = patch;
     await db.reminders.update(r.id, {
-      ...patch,
+      ...safePatch,
       completionHistory: [...r.completionHistory, { date: today, skipped: true, skipReason: reason }],
     });
     setSkipNoteById((p) => ({ ...p, [r.id]: '' }));

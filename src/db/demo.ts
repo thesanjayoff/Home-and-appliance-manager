@@ -177,7 +177,7 @@ export async function seedDemoHousehold(force = false): Promise<boolean> {
         expectedLifetimeYears: lifetime,
         ownerMemberId: i % 2 === 0 ? 'member_owner' : 'member_spouse',
         tags: [category === 'jewellery_valuables' ? 'insured' : 'demo', locationId.replace('loc_', '')],
-        customFields: category === 'cooling_heating' ? { 'Star Rating': '5 Star' } : {},
+        customFields: (category === 'cooling_heating' ? { 'Star Rating': '5 Star' } : {}) as Record<string, string>,
         photoIds: [],
         qrCode: buildQrPayload('item', id),
         lending: isLent

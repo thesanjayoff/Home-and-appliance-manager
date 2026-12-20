@@ -115,7 +115,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
       const processed = await processCapturedImage(file, { enhanceContrast: enhance });
       const doc: DocumentAttachment = {
         id: randomId('doc'),
-        kind: sourceKind === 'photo' ? 'photo' : sourceKind,
+        kind: sourceKind === 'nameplate' ? 'photo' : sourceKind,
         title: `${sourceKind.replace('_', ' ')} — ${file.name}`,
         mimeType: 'image/jpeg',
         sizeBytes: processed.sizeBytes,
